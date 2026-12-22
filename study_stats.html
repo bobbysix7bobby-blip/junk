@@ -575,6 +575,10 @@ body.lamp-lit::before{opacity:.62!important}
 <section class="hero"><h2>Total hours today</h2><b id="todayTotal">?</b><span id="todayText">Choose your data file below</span></section>
 <section class="hero"><h2>Total hours for the whole break</h2><b id="breakTotal">?</b><span id="breakText">Choose your data file below</span></section>
 </div>
+<div class="grid">
+<section class="hero"><h2>Hours studied</h2><b id="studiedTotal">?</b><span id="studiedText">Choose your data file below</span></section>
+<section class="hero"><h2>Hours productive</h2><b id="productiveTotal">?</b><span id="productiveText">Choose your data file below</span></section>
+</div>
 <h2 class="part">Study tools</h2>
 <section class="hero">
 <h2>Focus mode</h2>
@@ -1168,6 +1172,10 @@ function show(data) {
   const breakTotal = num(bs + bp);
   $("breakTotal").textContent = breakTotal + " h";
   $("breakText").textContent = `${bs} h studied + ${bp} h productive`;
+  $("studiedTotal").textContent = bs + " h";
+  $("studiedText").textContent = `Today: ${studied} h`;
+  $("productiveTotal").textContent = bp + " h";
+  $("productiveText").textContent = `Today: ${productive} h`;
   const dayNo = Math.max(1, between(START, today) + 1);
   const average = num(breakTotal / dayNo);
   updateGoal();
@@ -1199,7 +1207,8 @@ $("file").onchange = async e => {
     $("msg").textContent = "Showing " + file.name + ". Choose it again after adding new entries.";
   } catch (err) {
     $("stats").innerHTML = "";
-    $("todayTotal").textContent = $("breakTotal").textContent = "?";
+    $("todayTotal").textContent = $("breakTotal").textContent = $("studiedTotal").textContent = $("productiveTotal").textContent = "?";
+    $("studiedText").textContent = $("productiveText").textContent = "Choose your data file below";
     $("breakText").textContent = "Choose your data file below";
     $("todayText").textContent = "Choose your data file below";
     $("msg").textContent = "Could not display this file. Choose the study-data JSON file with an object at its top level.";
@@ -1547,7 +1556,7 @@ addEventListener("DOMContentLoaded", () => {
       if (t < 1) requestAnimationFrame(frame); else delete el.dataset.counting;
     })(start);
   }
-  const countAll = () => document.querySelectorAll("#since, #todayTotal, #breakTotal, #stats .big")
+  const countAll = () => document.querySelectorAll("#since, #todayTotal, #breakTotal, #studiedTotal, #productiveTotal, #stats .big")
     .forEach(el => { if (el.offsetParent) countUp(el); });
 
   const showData = show;
